@@ -961,16 +961,17 @@ function CheckInPage() {
             : 'No pudimos validar la invitación. Revisa tu conexión y vuelve a escanear.')
           return
         }
-        setSearch(result.data.name || '')
+        const scannedName = result.data.name?.trim() || result.data.email || 'Invitado pendiente'
+        setSearch(scannedName)
         if (checked.includes(result.data.id)) {
-          setScanNotice(`${result.data.name}: su llegada ya estaba registrada.`)
+          setScanNotice(`${scannedName}: su llegada ya estaba registrada.`)
         } else {
           const checkError = await check(result.data.id)
           if (checkError) {
             setScannerError('La invitación fue encontrada, pero no pudimos registrar la entrada. Vuelve a escanear o registra la llegada por nombre.')
             return
           }
-          setScanNotice(`Llegada registrada: ${result.data.name}.`)
+          setScanNotice(`Llegada registrada: ${scannedName}.`)
         }
       } catch {
         setScannerError('No pudimos procesar este QR. Verifica tu conexión y vuelve a escanear.')
